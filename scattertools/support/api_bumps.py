@@ -128,12 +128,42 @@ class CBumpsAPI(api_base.CBaseAPI):
         return points, lParName, logp
 
     def fnLoadMolgroups(self, problem=None):
-        if problem is None or not hasattr(problem, 'results') or not hasattr(problem, 'moldat'):
+        """Load molecular profiles and derived results for the current parameter vector.
+
+        Prefer legacy exports attached to the problem. For modern MolgroupsExperiment
+        models, export the first available molgroups layer (one contrast), including
+        its base, additional and overlay groups. No statistical analysis is done here.
+        """
+        if problem is None:
             return None, None
 
+        moldict = getattr(problem, 'moldat', None)
+        diResults = getattr(problem, 'results', None)
+        if moldict is None or diResults is None:
+            layer = None
+            for model in iter_models(problem):
+                # Mixed experiments store the individual samples in their parts.
+                for part in getattr(model, 'parts', [model]):
+                    layer = getattr(getattr(part, 'sample', None), 'molgroups_layer', None)
+                    if layer is not None:
+                        break
+                if layer is not None:
+                    # Match the evaluation used by molgroups' results table, so
+                    # molecular objects and reference points reflect current parameters.
+                    model.update()
+                    model.nllf()
+                    break
+            if layer is None:
+                return None, None
+
+            moldict, diResults = {}, {}
+            for group in [layer.base_group] + layer.add_groups + layer.overlay_groups:
+                zaxis = group._stored_profile['zaxis'].copy()
+                moldict = group._molgroup.fnWriteGroup2Dict(moldict, group.name, zaxis)
+                diResults = group._molgroup.fnWriteResults2Dict(diResults, group.name)
+                diResults.setdefault(group.name, {}).update(group._stored_profile['referencepoints'])
+
         diMolgroups = {}
-        diResults = problem.results
-        moldict = problem.moldat
 
         for group in moldict:
             tdata = (moldict[group]['header']).split()  # read header that contains molgroup data
@@ -255,10 +285,10 @@ class CBumpsAPI(api_base.CBaseAPI):
         file = open(os.path.join(self.spath, self.runfile) + '.py', 'r+')
         data = file.readlines()
         file.close()
-        smatch = compile(r"(.*?Parameter.*?name=\'"+sname+"[\"\'].+?=).+?(\).+?range\().+?(,).+?(\).*)",
+        smatch = compile(r"(.*?Parameter.*?name=\'"+sname+r"[\"\'].+?=).+?(\).+?range\().+?(,).+?(\).*)",
                          IGNORECASE | VERBOSE)
         # version when .range() is present but no parameter value is provided
-        smatch2 = compile(r"(.*?\."+sname+'\.range\().+?(,).+?(\).*)', IGNORECASE | VERBOSE)
+        smatch2 = compile(r"(.*?\."+sname+r'\.range\().+?(,).+?(\).*)', IGNORECASE | VERBOSE)
         newdata = []
         found_match = False
         for line in data:

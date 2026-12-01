@@ -34,3 +34,4 @@ venv.bak/
 /debug/
 /examples/information_theory/experimental_optimization/SANS/EllipsoidProtein_SingleDataset_CuvetteThickness/plots/
 /examples/information_theory/experimental_optimization/SANS/EllipsoidProtein_SingleDataset_CuvetteThickness/results/
+/examples/molgroups_refl1d/tethered_bilayer_with_antimicrobial_peptide/MCMC_64000_500/

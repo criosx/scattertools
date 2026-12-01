@@ -48,7 +48,7 @@ def fnConvert4to3(filename):
     converts 4 column data to three column data and overwrites the file
     deletes all '#' comment lines
     """
-    df = pandas.read_csv(filename, sep='\s+', header=None, names=['1', '2', '3', '4'], skip_blank_lines=True,
+    df = pandas.read_csv(filename, sep=r'\s+', header=None, names=['1', '2', '3', '4'], skip_blank_lines=True,
                          comment='#')
     df.to_csv(filename, sep=' ', header=None, index=None, columns=['1', '2', '3'])
 

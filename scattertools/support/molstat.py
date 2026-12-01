@@ -342,7 +342,35 @@ class CMolStat:
             reported = 0.5 * (onesigmam + onesigmap)
             return [twosigmam, onesigmam, reported, onesigmap, twosigmap]
 
-    def corrected_bilayer_plot(self, plot_list=None, plot_uncertainties=None, plot=True):
+    def corrected_bilayer_plot(self, plot_list=None, plot_uncertainties=None, plot=True,
+                              bilayer_prefix=None, protein_group=None):
+        """Plot component occupancies, resolving legacy or nested molgroups names.
+
+        Set bilayer_prefix (including the trailing dot) and protein_group when
+        more than one bilayer or protein is present. A separate Refl1D oxide
+        slab is outside the molecular profile and contributes no molecular siox.
+        """
+        if not self.diStatResults:
+            self.fnLoadStatData()
+        groups = self.diStatResults['Molgroups']
+
+        def resolve_name(suffix):
+            matches = [name for name in groups if name == suffix or name.endswith('.' + suffix)]
+            if len(matches) != 1:
+                raise ValueError(f'Expected one molecular group matching {suffix!r}, found {matches}. '
+                                 'Specify bilayer_prefix and protein_group explicitly.')
+            return matches[0]
+
+        if bilayer_prefix is None:
+            bilayer_prefix = resolve_name('bilayer.substrate')[:-len('substrate')]
+        if protein_group is None:
+            protein_group = resolve_name('protein')
+
+        def load_groups(names):
+            missing = [name for name in names if name not in groups]
+            if missing or not names:
+                raise ValueError(f'Missing molecular groups for corrected bilayer plot: {missing or names}')
+            return self.molgroup_loader(names)
 
         if plot_list is None:
             plot_list = ['substrate', 'siox', 'tether', 'innerhg', 'innerhc', 'outerhc', 'outerhg', 'protein', 'sum',
@@ -413,34 +441,37 @@ class CMolStat:
         mollist_innerhc = []
         mollist_outerhc = []
         mollist_outerhg = []
-        while 'bilayer.headgroup1_' + str(i) in self.diStatResults['Molgroups']:
-            mollist_innerhg.append('bilayer.headgroup1_' + str(i))
-            mollist_innerhc.extend(['bilayer.methylene1_'+str(i), 'bilayer.methyl1_'+str(i)])
-            mollist_outerhc.extend(['bilayer.methylene2_'+str(i), 'bilayer.methyl2_'+str(i)])
-            mollist_outerhg.append('bilayer.headgroup2_' + str(i))
+        while bilayer_prefix + 'headgroup1_' + str(i) in groups:
+            mollist_innerhg.append(bilayer_prefix + 'headgroup1_' + str(i))
+            mollist_innerhc.extend([bilayer_prefix + 'methylene1_'+str(i), bilayer_prefix + 'methyl1_'+str(i)])
+            mollist_outerhc.extend([bilayer_prefix + 'methylene2_'+str(i), bilayer_prefix + 'methyl2_'+str(i)])
+            mollist_outerhg.append(bilayer_prefix + 'headgroup2_' + str(i))
             i += 1
-        mollist_innerhc.append('bilayer.tether_methylene')
-        mollist_innerhc.append('bilayer.tether_methyl')
+        mollist_innerhc.append(bilayer_prefix + 'tether_methylene')
+        mollist_innerhc.append(bilayer_prefix + 'tether_methyl')
 
         print('Pulling all molgroups ...')
         print('  substrate ...')
-        _, diIterations['substrate'], _, _ = self.molgroup_loader(['bilayer.substrate'])
+        _, diIterations['substrate'], _, _ = load_groups([bilayer_prefix + 'substrate'])
         print('  siox ...')
-        _, diIterations['siox'], _, _ = self.molgroup_loader(['bilayer.siox'])
+        if bilayer_prefix + 'siox' in groups:
+            _, diIterations['siox'], _, _ = load_groups([bilayer_prefix + 'siox'])
+        else:
+            diIterations['siox'] = numpy.zeros_like(diIterations['substrate'])
         print('  tether ...')
-        _, diIterations['tether'], _, _ = self.molgroup_loader(['bilayer.bME', 'bilayer.tether_bme',
-                                                                'bilayer.tether_free', 'bilayer.tether_hg'])
+        _, diIterations['tether'], _, _ = load_groups(
+            [bilayer_prefix + name for name in ('bME', 'tether_bme', 'tether_free', 'tether_hg')])
         print('  innerhg ...')
-        _, diIterations['innerhg'], __, __ = self.molgroup_loader(mollist_innerhg)
+        _, diIterations['innerhg'], __, __ = load_groups(mollist_innerhg)
         print('  innerhc ...')
-        _, diIterations['innerhc'], __, __ = self.molgroup_loader(mollist_innerhc)
+        _, diIterations['innerhc'], __, __ = load_groups(mollist_innerhc)
         print('  outerhc ...')
-        _, diIterations['outerhc'], __, __ = self.molgroup_loader(mollist_outerhc)
+        _, diIterations['outerhc'], __, __ = load_groups(mollist_outerhc)
         print('  outerhg ...')
-        _, diIterations['outerhg'], __, __ = self.molgroup_loader(mollist_outerhg)
+        _, diIterations['outerhg'], __, __ = load_groups(mollist_outerhg)
         print('  protein ...')
         # save z-axis
-        diStat['zaxis'], diIterations['protein'], __, __ = self.molgroup_loader(['protein'])
+        diStat['zaxis'], diIterations['protein'], __, __ = load_groups([protein_group])
 
         diIterations['sum'] = numpy.zeros_like(diIterations['substrate'])
         diIterations['water'] = numpy.zeros_like(diIterations['substrate'])
@@ -564,7 +595,7 @@ class CMolStat:
             ax.tick_params(bottom=True, top=True, left=True, right=True, which="both")
             # plt.xlim(0, 100)
             # plt.xticks(numpy.arange(-35, 36, 5.0))
-            plt.grid(True, which='Both')
+            plt.grid(True, which='both')
             fig.patch.set_facecolor('white')
             ax.figure.set_size_inches(10, 6.66)
             plt.savefig(os.path.join(self.spath, self.mcmcpath, 'cvo_corr.png'), facecolor="white")
@@ -947,7 +978,7 @@ class CMolStat:
         if simpar is None:
             # the file simpar.dat contains the parameter values to be simulated
             # this could be done fileless
-            simpar = pandas.read_csv(self.spath + '/simpar.dat', sep='\s+', header=None, names=['par', 'value'],
+            simpar = pandas.read_csv(self.spath + '/simpar.dat', sep=r'\s+', header=None, names=['par', 'value'],
                                      skip_blank_lines=True, comment='#')
         else:
             # simpar is provided as a dataframe with the appropriate shape

@@ -134,7 +134,7 @@ class CRefl1DAPI(api_bumps.CBumpsAPI):
         """
         def _load(stem, suffix):
             comments = st.extract_comments_from_file(os.path.join(self.spath, stem + suffix), "#")
-            data = pandas.read_csv(os.path.join(self.spath, stem + suffix), sep='\s+', skip_blank_lines=True,
+            data = pandas.read_csv(os.path.join(self.spath, stem + suffix), sep=r'\s+', skip_blank_lines=True,
                                    comment='#', header=None)
             # if there was a header move it from first row to header
             if any(data.iloc[0].apply(lambda x: isinstance(x, str))):
