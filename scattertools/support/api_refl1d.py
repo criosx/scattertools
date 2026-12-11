@@ -259,9 +259,9 @@ class CRefl1DAPI(api_bumps.CBumpsAPI):
                 # dataframe can be empty in case that rho_solv_i is not specified
                 # for example in magnetic fits, in this case, use last defined rho_solv
                 if simpar[simpar.par == ('rho_solv_' + str(i))].empty:
-                    rhosolv = simpar[simpar.par == ('rho_solv_' + str(last_defined_rho_solv))].iloc[0][1]
+                    rhosolv = simpar.loc[simpar.par == ('rho_solv_' + str(last_defined_rho_solv)), 'value'].iloc[0]
                 else:
-                    rhosolv = simpar[simpar.par == ('rho_solv_' + str(i))].iloc[0][1]
+                    rhosolv = simpar.loc[simpar.par == ('rho_solv_' + str(i)), 'value'].iloc[0]
                     last_defined_rho_solv = i
                 if fabs(rhosolv) > 1E-4:
                     rhosolv = rhosolv * 1E-6
@@ -272,14 +272,14 @@ class CRefl1DAPI(api_bumps.CBumpsAPI):
             simdata['dR'] = 0.0
 
             for index in simdata.index:
-                ns = I * simdata['R'][index] * c1 * c2 * (simdata['Q'][index]) ** 2 * (
-                            c3 + c4 * (simdata['Q'][index]) ** 2)
-                nb = I * cbmat * c1 * c2 * (simdata['Q'][index]) ** 2 * (c3 + c4 * (simdata['Q'][index]) ** 2)
+                ns = I * simdata.loc[index, 'R'] * c1 * c2 * (simdata.loc[index, 'Q']) ** 2 * (
+                            c3 + c4 * (simdata.loc[index, 'Q']) ** 2)
+                nb = I * cbmat * c1 * c2 * (simdata.loc[index, 'Q']) ** 2 * (c3 + c4 * (simdata.loc[index, 'Q']) ** 2)
                 dRoR = sqrt(ns + 2 * nb) / ns
-                dR = simdata.iloc[index, 1] * dRoR  # see manuscript for details on calculation
-                simdata['dR'][index] = dR
+                dR = simdata.loc[index, 'R'] * dRoR  # see manuscript for details on calculation
+                simdata.loc[index, 'dR'] = dR
                 # modify reflectivity within error bars
-                simdata['R'][index] = simdata['R'][index] + normalvariate(0, 1) * dR
+                simdata.loc[index, 'R'] = simdata.loc[index, 'R'] + normalvariate(0, 1) * dR
 
         return liData
 

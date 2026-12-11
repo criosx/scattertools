@@ -1,116 +1,116 @@
 -- Model 0 sim0
 .probe
   .back_absorption = back_absorption sim0 = 1
-  .background = background_0 = -9.97217e-09 in [-1e-07,1e-05]
-  .intensity = 0.948177 in [0.9,1.05]
-  .sample_broadening = 0.0198448 in [-0.005,0.02]
-  .theta_offset = -0.0039671 in [-0.015,0.005]
+  .background = background_0 = 1.3165e-06 in [-1e-07,1e-05]
+  .intensity = 0.925261 in [0.9,1.05]
+  .sample_broadening = 0.0165848 in [-0.005,0.02]
+  .theta_offset = 0.00310232 in [-0.015,0.005]
 .sample
   .layers
     [0]
-      .interface = siox_interface = 2.75697 in [2,9]
+      .interface = siox_interface = 4.84382 in [2,9]
       .material
         .irho = silicon irho = 0
         .rho = silicon rho = 2.069
       .thickness = silicon thickness = 0
     [1]
-      .interface = siox_interface = 2.75697 in [2,9]
+      .interface = siox_interface = 4.84382 in [2,9]
       .material
         .irho = siox irho = 0
-        .rho = rho_siox = 3.80984 in [3.1,5.1]
-      .thickness = siox_thickness = 8.4819 in [5,40]
+        .rho = rho_siox = 3.87623 in [3.1,5.1]
+      .thickness = siox_thickness = 7.03909 in [5,40]
     [2]
       .interface = tiox interface = 0
       .material
         .irho = tiox irho = 0
-        .rho = rho_tiox = 2.37406 in [1.163,3.163]
-      .thickness = tiox_thickness = 115.914 in [66.379,266.38]
+        .rho = rho_tiox = 2.35211 in [1.163,3.163]
+      .thickness = tiox_thickness = 114.373 in [66.379,266.38]
     [3]
-      .bulknsld = rho_solv_0 = 5.97623 in [5.3,6.5]
-      .global_rough = tiox_roughness = 6.7496 in [2,9]
+      .bulknsld = rho_solv_0 = 6.0806 in [5.3,6.5]
+      .global_rough = tiox_roughness = 4.94773 in [2,9]
       .interface = bilayer interface
-      .l_lipid1 = inner_acyl_chain_thickness = 12.7289 in [8,16]
-      .l_lipid2 = outer_acyl_chain_thickness = 13.0129 in [8,16]
-      .l_submembrane = submembrane_thickness = 14.6195 in [0,50]
-      .rho_substrate = rho_tiox = 2.37406 in [1.163,3.163]
-      .sigma = bilayer_roughness = 3.34463 in [2,9]
+      .l_lipid1 = inner_acyl_chain_thickness = 10.1685 in [8,16]
+      .l_lipid2 = outer_acyl_chain_thickness = 15.594 in [8,16]
+      .l_submembrane = submembrane_thickness = 12.5783 in [0,50]
+      .rho_substrate = rho_tiox = 2.35211 in [1.163,3.163]
+      .sigma = bilayer_roughness = 5.75583 in [2,9]
       .thickness = bilayer thickness = 150
-      .vf_bilayer = volume_fraction_bilayer = 0.909414 in [0,1]
+      .vf_bilayer = volume_fraction_bilayer = 0.976454 in [0,1]
     [4]
       .interface = d2o interface = 5
       .material
         .irho = d2o irho = 0
-        .rho = rho_solv_0 = 5.97623 in [5.3,6.5]
+        .rho = rho_solv_0 = 6.0806 in [5.3,6.5]
       .thickness = d2o thickness = 0
-  .thickness = Stack thickness = 274.396
+  .thickness = Stack thickness = 271.412
 
-[chisq=10.38(16), nllf=586.323]
+[chisq=9.68(16), nllf=547.173]
 -- Model 1 sim1
 .probe
   .back_absorption = back_absorption sim1 = 1
-  .background = background_1 = 6.09834e-06 in [-1e-07,1e-05]
-  .intensity = 0.948177 in [0.9,1.05]
-  .sample_broadening = 0.0198448 in [-0.005,0.02]
-  .theta_offset = -0.0039671 in [-0.015,0.005]
+  .background = background_1 = 6.52551e-06 in [-1e-07,1e-05]
+  .intensity = 0.925261 in [0.9,1.05]
+  .sample_broadening = 0.0165848 in [-0.005,0.02]
+  .theta_offset = 0.00310232 in [-0.015,0.005]
 .sample
   .layers
     [0]
-      .interface = siox_interface = 2.75697 in [2,9]
+      .interface = siox_interface = 4.84382 in [2,9]
       .material
         .irho = silicon irho = 0
         .rho = silicon rho = 2.069
       .thickness = silicon thickness = 0
     [1]
-      .interface = siox_interface = 2.75697 in [2,9]
+      .interface = siox_interface = 4.84382 in [2,9]
       .material
         .irho = siox irho = 0
-        .rho = rho_siox = 3.80984 in [3.1,5.1]
-      .thickness = siox_thickness = 8.4819 in [5,40]
+        .rho = rho_siox = 3.87623 in [3.1,5.1]
+      .thickness = siox_thickness = 7.03909 in [5,40]
     [2]
       .interface = tiox interface = 0
       .material
         .irho = tiox irho = 0
-        .rho = rho_tiox = 2.37406 in [1.163,3.163]
-      .thickness = tiox_thickness = 115.914 in [66.379,266.38]
+        .rho = rho_tiox = 2.35211 in [1.163,3.163]
+      .thickness = tiox_thickness = 114.373 in [66.379,266.38]
     [3]
-      .bulknsld = rho_solv_1 = -0.170803 in [-0.6,0.6]
-      .global_rough = tiox_roughness = 6.7496 in [2,9]
+      .bulknsld = rho_solv_1 = -0.147591 in [-0.6,0.6]
+      .global_rough = tiox_roughness = 4.94773 in [2,9]
       .interface = bilayer interface
-      .l_lipid1 = inner_acyl_chain_thickness = 12.7289 in [8,16]
-      .l_lipid2 = outer_acyl_chain_thickness = 13.0129 in [8,16]
-      .l_submembrane = submembrane_thickness = 14.6195 in [0,50]
-      .rho_substrate = rho_tiox = 2.37406 in [1.163,3.163]
-      .sigma = bilayer_roughness = 3.34463 in [2,9]
+      .l_lipid1 = inner_acyl_chain_thickness = 10.1685 in [8,16]
+      .l_lipid2 = outer_acyl_chain_thickness = 15.594 in [8,16]
+      .l_submembrane = submembrane_thickness = 12.5783 in [0,50]
+      .rho_substrate = rho_tiox = 2.35211 in [1.163,3.163]
+      .sigma = bilayer_roughness = 5.75583 in [2,9]
       .thickness = bilayer thickness = 150
-      .vf_bilayer = volume_fraction_bilayer = 0.909414 in [0,1]
+      .vf_bilayer = volume_fraction_bilayer = 0.976454 in [0,1]
     [4]
       .interface = h2o interface = 5
       .material
         .irho = h2o irho = 0
-        .rho = rho_solv_1 = -0.170803 in [-0.6,0.6]
+        .rho = rho_solv_1 = -0.147591 in [-0.6,0.6]
       .thickness = h2o thickness = 0
-  .thickness = Stack thickness = 274.396
+  .thickness = Stack thickness = 271.412
 
-[chisq=4.60(16), nllf=259.807]
-[overall chisq=7.051(84), nllf=846.13]
+[chisq=8.87(16), nllf=501.39]
+[overall chisq=8.738(84), nllf=1048.56]
               Parameter       mean  median    best [   68% interval] [   95% interval]
- 1         background_0 1.9(13)e-6 0.00000170 -0.00000001 [0.0000006 0.0000033] [0.0000000 0.0000047]
- 2            intensity  0.978(43)   0.977   0.948 [   0.93    1.03] [   0.90    1.05]
- 3    sample_broadening 8.7(73)e-3  0.0096  0.0198 [  0.000   0.017] [ -0.004   0.020]
- 4         theta_offset -4.3(56)e-3 -0.0039 -0.0040 [ -0.011   0.002] [ -0.014   0.005]
- 5       siox_interface    5.5(20)   5.651   2.757 [   3.14    8.00] [   2.16    8.71]
- 6             rho_siox   3.81(58)   3.662   3.810 [   3.21    4.49] [   3.12    4.99]
- 7       siox_thickness     16(11)   11.01    8.48 [    5.9    30.2] [    5.1    38.2]
- 8             rho_tiox   2.23(26)   2.287   2.374 [   2.03    2.44] [   1.47    2.59]
- 9       tiox_thickness    134(49)   114.9   115.9 [     97     196] [     73     259]
-10           rho_solv_0   5.93(21)   5.940   5.976 [   5.70    6.16] [   5.47    6.31]
-11       tiox_roughness    5.6(20)   5.659   6.750 [   3.17    7.89] [   2.15    8.83]
-12 inner_acyl_chain_thickness   12.3(22)  12.259  12.729 [   9.88   14.86] [   8.30   15.80]
-13 outer_acyl_chain_thickness   12.5(22)  12.671  13.013 [   9.96   15.01] [   8.57   15.85]
-14 submembrane_thickness   15.6(55)   14.90   14.62 [   10.6    20.9] [    6.8    28.5]
-15    bilayer_roughness    4.7(18)   4.549   3.345 [   2.79    6.73] [   2.16    8.17]
-16 volume_fraction_bilayer   0.81(17)   0.860   0.909 [   0.69    0.95] [   0.30    0.99]
-17         background_1 4.7(26)e-6 0.00000448 0.00000610 [0.0000018 0.0000078] [0.0000003 0.0000095]
-18           rho_solv_1  -0.03(33)  -0.043  -0.171 [  -0.42    0.36] [  -0.55    0.57]
+ 1         background_0 1.9(1.3)e-6 0.00000175 0.00000132 [0.0000006 0.0000033] [0.0000002 0.0000049]
+ 2            intensity  0.970(43)   0.964   0.925 [   0.92    1.02] [   0.90    1.04]
+ 3    sample_broadening 0.0080(72)  0.0085  0.0166 [ -0.001   0.016] [ -0.004   0.019]
+ 4         theta_offset -0.0040(59) -0.0031  0.0031 [ -0.012   0.003] [ -0.014   0.005]
+ 5       siox_interface   5.4(2.0)   5.317   4.844 [   3.15    7.76] [   2.16    8.84]
+ 6             rho_siox   3.88(59)   3.768   3.876 [   3.24    4.61] [   3.12    4.99]
+ 7       siox_thickness     16(11)   10.74    7.04 [    5.9    32.2] [    5.1    39.5]
+ 8             rho_tiox   2.25(25)   2.302   2.352 [   2.06    2.46] [   1.52    2.57]
+ 9       tiox_thickness    131(47)   115.3   114.4 [     94     196] [     74     255]
+10           rho_solv_0   5.95(21)   5.953   6.081 [   5.73    6.17] [   5.50    6.30]
+11       tiox_roughness   6.0(2.1)   6.323   4.948 [   3.47    8.33] [   2.25    8.82]
+12 inner_acyl_chain_thickness  12.0(2.2)  11.962  10.168 [   9.50   14.50] [   8.42   15.87]
+13 outer_acyl_chain_thickness  12.5(2.2)  12.619  15.594 [  10.01   15.00] [   8.36   15.84]
+14 submembrane_thickness  15.7(5.0)   15.25   12.58 [   11.0    20.5] [    7.6    25.2]
+15    bilayer_roughness   5.3(1.7)   5.342   5.756 [   3.49    7.12] [   2.22    8.47]
+16 volume_fraction_bilayer   0.84(16)   0.894   0.976 [   0.70    0.97] [   0.41    1.00]
+17         background_1 4.5(2.4)e-6 0.00000421 0.00000653 [0.0000019 0.0000071] [0.0000006 0.0000095]
+18           rho_solv_1  -0.03(33)  -0.035  -0.148 [  -0.41    0.35] [  -0.58    0.53]
 
-Statistics and plots based on 9000 samples (100% of total samples drawn)
+Statistics and plots based on 4475 samples (50% of total samples drawn)

@@ -1001,12 +1001,13 @@ class CMolStat:
                                                              lambda_min=lambda_min, mode=mode, t_total=t_total,
                                                              average=average)
 
-        # Roughly validate the simulated data. NaNs in the intensity row indicate a problem with the model calculation
+        # Roughly validate the simulated data. NaNs in the scattering column indicate a problem with the model calculation
         # such as an invalid parameter leading to division by zero or similar. Empty dataframes indicate that no data
         # was simulated within the requested q-range, for example due to an incompatible configuration with the q-range.
+        data_column = 'R' if self.fitsource in ('refl1d', 'garefl') else 'I'
         for dataset in liData:
             _comments, df = dataset
-            if df["I"].isna().any():
+            if df[data_column].isna().any():
                 print('Simulated Data:')
                 print(df)
                 print('Model Parameters:')

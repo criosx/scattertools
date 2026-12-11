@@ -1,4 +1,5 @@
 import itertools
+import inspect
 
 import numpy
 import numpy as np
@@ -19,6 +20,7 @@ from scattertools.infotheory import GMM
 
 from pse.gp import Gp
 from pse.gp_server import GpServer
+from gpcam.gp_optimizer import GPOptimizer
 
 
 # static methods
@@ -715,6 +717,28 @@ class Entropy(Gp):
             # reload but use this starting point for a LM, hopefully gaining a speed-up.
             molstat_instance.Interactor.fnRunMCMC(fitter='LM', batch=True, reload_problem=False)
         return
+
+    def gpcam_init_ae(self, just_gpcamstream=False):
+        """Initialize PSE's optimizer across old and new gpCAM constructors.
+
+        Older PSE releases pass calc_inv and ram_economy unconditionally;
+        gpCAM 8 removed those options. Keep PSE's initial hyperparameters
+        and stream handling, passing the legacy flags only when supported.
+        """
+        if not just_gpcamstream:
+            ranges = (self.exp_par['upper_opt'] - self.exp_par['lower_opt']).to_numpy()
+            hyperpars = np.r_[0.1 * self.signal_estimate ** 2, 0.2 * ranges]
+            self.hyper_bounds = np.array(
+                [(1e-2, self.signal_estimate ** 2)]
+                + [(0.01 * r, 100 * r) for r in ranges]
+            )
+            options = dict(init_hyperparameters=hyperpars, gp2Scale=False, args=None)
+            parameters = inspect.signature(GPOptimizer).parameters
+            for flag in ('calc_inv', 'ram_economy'):
+                if flag in parameters:
+                    options[flag] = False
+            self.my_ae = GPOptimizer(**options)
+        return super().gpcam_init_ae(just_gpcamstream=True)
 
     def plot_results(self, mark_maximum=False):
 
